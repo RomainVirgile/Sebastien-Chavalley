@@ -1,0 +1,434 @@
+/* Sébastien Chevalley – Sculptures
+   Styles. Colors and theme tokens are at the top (:root). */
+
+:root {
+  --bg:#fffcf0;
+  --ink:#201b17;
+  --accent:#ff5631;
+  --on-accent:#201b17;
+  --tile:#e8dfd0;
+  --line:rgba(32,27,23,.35);
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+
+@media (prefers-color-scheme:dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme:dark;
+    --bg:#1d1814;
+    --ink:#fffcf0;
+    --tile:#2c241d;
+    --line:rgba(255,252,240,.3);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme:dark;
+  --bg:#1d1814;
+  --ink:#fffcf0;
+  --tile:#2c241d;
+  --line:rgba(255,252,240,.3);
+}
+
+html {
+  scroll-padding-top:env(safe-area-inset-top,0px);
+  scroll-behavior:smooth;
+}
+
+*,*::before,*::after {
+  box-sizing:border-box;
+}
+
+body {
+  margin:0;
+  padding:3px;
+  background:var(--bg);
+  color:var(--ink);
+  font-family: "gill-sans-nova", sans-serif;
+  font-weight:500;
+  font-style:normal;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+::selection {
+  background:var(--accent);
+  color:var(--on-accent);
+}
+
+a {
+  color:inherit;
+}
+
+button {
+  font:inherit;
+  color:inherit;
+  background:none;
+  border:0;
+  padding:0;
+  cursor:pointer;
+}
+
+:focus-visible {
+  outline:3px solid currentColor;
+  outline-offset:3px;
+}
+
+svg.i {
+  width:20px;
+  height:20px;
+  flex:none;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.3;
+}
+
+.band {
+  background:var(--accent);
+  color:var(--on-accent);
+}
+
+header {
+  padding:28px 28px 32px;
+  margin-bottom:3px;
+}
+
+h1 {
+  font-weight:500;
+  margin:0 0 32px;
+  font-size:clamp(3.5rem,6.9vw,7.5rem);
+  line-height:.94;
+  letter-spacing:-.055em;
+}
+
+.intro {
+  display:grid;
+  gap:24px;
+}
+
+.intro p {
+  margin:0;
+  max-width:500px;
+  font-size:20px;
+  line-height:1.3;
+}
+
+address {
+  font-style:normal;
+  line-height:1.55;
+}
+
+.contact {
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  line-height:1.55;
+}
+
+.contact a {
+  text-decoration:none;
+  overflow-wrap:anywhere;
+}
+
+.contact a:hover,.back:hover,.top-link:hover {
+  text-decoration:underline;
+}
+
+.year {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  min-height:46px;
+  padding:0 28px;
+  cursor:pointer;
+}
+
+.year h2 {
+  margin:0;
+  font-weight:500;
+}
+
+.toggle {
+  display:flex;
+  align-items:center;
+  min-height:46px;
+}
+
+.circle {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:26px;
+  height:26px;
+  border:1.5px solid rgba(32,27,23,.75);
+  border-radius:50%;
+}
+
+.circle .i,.badge .i {
+  stroke-width:2.2;
+}
+
+.yr {
+  font-size:35px;
+  line-height:1;
+  letter-spacing:-.045em;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:3px;
+  padding:3px 0 0;
+}
+
+#sculptures section {
+  margin-bottom:3px;
+}
+
+/* Roll up / roll down animation of a year's gallery */
+.collapse {
+  display:grid;
+  grid-template-rows:1fr;
+  transition:grid-template-rows .55s cubic-bezier(.65,0,.35,1);
+}
+
+.collapse.closed {
+  grid-template-rows:0fr;
+}
+
+.collapse-inner {
+  min-height:0;
+  overflow:hidden;
+  transition:visibility 0s;
+}
+
+.collapse.closed .collapse-inner {
+  visibility:hidden;            /* hides tiles from keyboard once rolled up */
+  transition-delay:.55s;
+}
+
+.collapse .grid {
+  transition:transform .55s cubic-bezier(.65,0,.35,1);
+}
+
+.collapse.closed .grid {
+  transform:translateY(-100%);  /* slides up into the year bar */
+}
+
+.tile {
+  contain:paint;
+  position:relative;
+  aspect-ratio:1.1;
+  min-width:0;
+  overflow:hidden;
+  background:var(--tile);
+  cursor:zoom-in;
+}
+
+.tile img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  opacity:0;
+  transition:opacity .5s ease,transform .7s;
+}
+
+.tile img.loaded {
+  opacity:1;
+}
+
+.tile:hover img {
+  transform:scale(1.035);
+}
+
+.tile:focus-visible {
+  z-index:1;
+  outline-offset:-3px;
+  outline-color:#201b17;
+}
+
+.badge {
+  position:absolute;
+  right:12px;
+  bottom:12px;
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  background:#fffcf0;
+  color:#201b17;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transform:translateY(56px);
+  transition:transform .3s;
+}
+
+.tile:hover .badge,.tile:focus-visible .badge {
+  transform:none;
+}
+
+footer {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  min-height:46px;
+  padding:0 28px;
+  font-size:14px;
+}
+
+footer p {
+  margin:0;
+}
+
+.top-link {
+  display:flex;
+  align-items:center;
+  min-height:46px;
+}
+
+#viewer {
+  position:fixed;
+  inset:0;
+  z-index:50;
+  display:none;
+  flex-direction:column;
+  background:var(--bg);
+  padding:env(safe-area-inset-top,0px) 3px 0;
+  outline:0;
+}
+
+#viewer.open {
+  display:flex;
+}
+
+.vbar {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:4px 24px;
+  font-size:14px;
+}
+
+.back {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  min-height:44px;
+}
+
+.stage {
+  position:relative;
+  flex:1;
+  min-height:0;
+}
+
+.stage .frame {
+  position:absolute;
+  inset:26px;
+  display:flex;
+  justify-content:center;
+}
+
+.stage img {
+  height:100%;
+  width:auto;
+  max-width:100%;
+  object-fit:contain;
+}
+
+.nav {
+  position:absolute;
+  z-index:1;
+  top:50%;
+  transform:translateY(-50%);
+  width:48px;
+  height:48px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:var(--bg);
+}
+
+.prev {
+  left:12px;
+}
+
+.next {
+  right:12px;
+}
+
+.info {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px 3px;
+  align-items:center;
+  padding:6px 28px;
+  margin-bottom:calc(3px + env(safe-area-inset-bottom,0px));
+  background:var(--accent);
+  color:var(--on-accent);
+}
+
+.info p {
+  margin:0;
+  font-size:14px;
+}
+
+.info .v {
+  font-size:18px;
+}
+
+@media (min-width:800px) {
+  header {
+    padding:28px 28px 32px;
+  }
+  .intro {
+    grid-template-columns:1.5fr 1fr 1fr;
+    gap:40px;
+  }
+  .intro p {
+    font-size:19px;
+  }
+  address,.contact {
+    font-size:14px;
+  }
+  .grid {
+    grid-template-columns:repeat(4,1fr);
+  }
+  .prev {
+    left:20px;
+  }
+  .next {
+    right:20px;
+  }
+  .info {
+    grid-template-columns:repeat(4,1fr);
+  }
+  .info #vp {
+    grid-column:3;
+  }
+}
+
+@media (max-width:799px) {
+  .intro,address,.contact {
+    font-size:14px;
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .collapse,.collapse .grid,.collapse-inner {
+    transition:none;
+  }
+  .tile img,.badge {
+    transition:none;
+  }
+  html {
+    scroll-behavior:auto;
+  }
+}
+
+/* Tile whose image file was not found (see browser console for the path) */
+.tile.missing { display: flex; align-items: center; justify-content: center; font-size: 13px; opacity: .7; cursor: default; padding: 8px; text-align: center; }
+.tile.missing img, .tile.missing .badge { display: none; }
+.tile.missing::after { content: attr(data-path); overflow-wrap: anywhere; }

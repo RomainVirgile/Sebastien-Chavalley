@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sébastien Chevalley – Sculptures</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="https://use.typekit.net/lit8ipy.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<!-- ===== SITE TEXT & CONTACT DETAILS: edit the texts in this header ===== -->
+<header class="band">
+  <h1>Sébastien Chevalley Sculptures</h1>
+  <div class="intro">
+    <p>Je donne une seconde vie aux feuilles sèches en les parant de rouille, créant ainsi des pièces uniques où nature et transformation se rencontrent.</p>
+    <address>Atelier de sculpture Sébastien Chevalley<br>Rue des Philosophes 3<br>1400 Yverdon-les-Bains</address>
+    <div class="contact">
+      <a href="tel:+41799470377">079 947 03 77</a>
+      <a href="mailto:chevalley.sebastien59@gmail.com">chevalley.sebastien59@gmail.com</a>
+      <a href="https://www.instagram.com/chevalley_sculptures/" target="_blank" rel="noreferrer">@chevalley_sculptures</a>
+    </div>
+  </div>
+</header>
+<main>
+  <div id="sculptures"></div>
+</main>
+<!-- ===== FOOTER TEXT ===== -->
+<footer class="band">
+  <p>© <span id="y"></span> Sébastien Chevalley</p>
+  <a class="top-link" href="#top" onclick="window.scrollTo(0,0);return false">Retour en haut ↑</a>
+</footer>
+
+<div id="viewer" role="dialog" aria-modal="true" aria-label="Vue détaillée de la sculpture" tabindex="-1">
+  <div class="vbar">
+    <button class="back" id="vback"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m10 5-7 7 7 7M3 12h18"/></svg> Retour aux sculptures</button>
+    <span id="vcount"></span>
+  </div>
+  <div class="stage">
+    <button class="nav prev" id="vprev" aria-label="Sculpture précédente"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m10 5-7 7 7 7M3 12h18"/></svg></button>
+    <div class="frame"><img id="vimg" alt=""></div>
+    <button class="nav next" id="vnext" aria-label="Sculpture suivante"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5 7 7-7 7M21 12H3"/></svg></button>
+  </div>
+  <div class="info">
+    <p class="v" id="vy" title="Année de création"></p>
+    <p class="v" id="vp" title="Prix indicatif · pièce unique"></p>
+  </div>
+</div>
+
+<!-- Your sculptures (titles, prices, image file names) are listed in js/works.js -->
+<script src="js/works.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
