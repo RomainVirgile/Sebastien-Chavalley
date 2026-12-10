@@ -4,7 +4,7 @@
 :root {
   --bg:#fffcf0;
   --ink:#201b17;
-  --accent:#ff5631;
+  --accent:#6ea8ac;
   --on-accent:#201b17;
   --tile:#e8dfd0;
   --line:rgba(32,27,23,.35);
@@ -53,7 +53,7 @@ body {
 }
 
 ::selection {
-  background:var(--accent);
+  background:#99e6eb;
   color:var(--on-accent);
 }
 
