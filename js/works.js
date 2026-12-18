@@ -33,8 +33,8 @@ const COLLECTIONS = [
       { image: "2026_sans-titre_3.jpg", title: "sans titre", price: 450 },
       { image: "2026_sans-titre_4.jpg", title: "sans titre", price: 650 },
       { image: "2026_sans-titre_5.jpg", title: "sans titre", price: 650 },
-      { image: "2026_sans-titre_6.jpg", title: "sans titre", price: 800 },
-      { image: "2026_sans-titre_7.jpg", title: "sans titre", price: 650 },
+      { image: "2026_sans-titre_6.jpg", title: "sans titre", price: 650 },
+      { image: "2026_sans-titre_7.jpg", title: "sans titre", price: 800 },
     ],
   },
   {
